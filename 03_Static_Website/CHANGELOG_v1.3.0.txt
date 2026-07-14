@@ -1,0 +1,10 @@
+LECTURER COURSE HUB v1.3.0
+
+1. Rút gọn Lecturer Profile thành card tóm tắt.
+2. Thêm modal hồ sơ giảng viên theo giao diện ngang.
+3. Thêm 3 tab: Tổng quan, Liên hệ, Publications.
+4. Thêm sheet Publications và parser trong Apps Script.
+5. Hỗ trợ PDF, DOI, Publisher, Google Scholar.
+6. Thêm nhãn DỮ LIỆU MẪU để tránh nhầm sample paper với công bố thật.
+7. Thêm sample paper PDF/DOCX.
+8. URL chứa REPLACE_ được ẩn thay vì mở link lỗi.

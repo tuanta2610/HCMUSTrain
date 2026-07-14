@@ -1,0 +1,8 @@
+Lecturer Course Hub v1.1.2
+
+- Sửa ảnh profile/cover Google Drive không hiển thị dù Refresh thành công.
+- Chuyển endpoint ảnh chính sang drive.google.com/thumbnail.
+- Tự thử lần lượt thumbnail, lh3.googleusercontent và uc?export=view.
+- Loại bỏ khoảng trắng vô tình nằm trong Google Drive File ID.
+- Thêm cache-busting để ảnh mới hiện ngay sau Refresh.
+- Giữ fallback cục bộ nếu cả ba URL Google đều lỗi.

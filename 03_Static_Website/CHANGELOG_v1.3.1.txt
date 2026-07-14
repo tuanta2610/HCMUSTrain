@@ -1,0 +1,9 @@
+Lecturer Course Hub v1.3.1
+
+Fixes
+- Prevents the Publications tab label from being vertically clipped.
+- Makes modal header and tab bar non-shrinking flex items.
+- Gives the modal content its own flexible scroll area with min-height: 0.
+- Adds safe spacing above the first publication row.
+- Uses a more compact lecturer header on short laptop screens to expose more publication content.
+- Updates asset cache version to 1.3.1.

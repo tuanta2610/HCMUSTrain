@@ -1,0 +1,16 @@
+LECTURER COURSE HUB v1.2.0 — WIDE COURSE DETAIL LAYOUT
+
+Thay đổi chính:
+- Không còn xổ nội dung dài trực tiếp bên trong từng card môn học.
+- Nút "Xem chi tiết" mở cửa sổ rộng độc lập, không làm lệch hoặc kéo dài lưới môn học.
+- Nội dung chia thành 4 tab: Tổng quan, Buổi học, Kiểm tra và Tài liệu.
+- Danh sách buổi học hiển thị theo hàng ngang: Buổi học | Nội dung & bài tập | Học liệu.
+- Card môn học gọn hơn và có thống kê số buổi, số bài kiểm tra, số tài liệu.
+- Modal hỗ trợ đóng bằng nút X, nhấp nền tối hoặc phím Esc.
+- Responsive: trên điện thoại các hàng ngang tự xếp lại thành một cột.
+
+Không thay đổi:
+- Cấu trúc Google Sheet.
+- Apps Script.
+- js/config.js và URL Apps Script.
+- Khả năng chạy offline hoặc deploy Vercel.

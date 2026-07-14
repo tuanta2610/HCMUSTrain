@@ -1,0 +1,14 @@
+LECTURER COURSE HUB – VERSION 1.1.1
+
+Đã sửa lỗi card môn học mới bị chớp liên tục.
+
+Nguyên nhân:
+- cover_image_url trống tạo src="#".
+- fallback cũ tự tìm assets/<course_id>-cover.svg.
+- môn mới chưa có file ảnh tương ứng nên sự kiện onerror lặp vô hạn.
+
+Cách sửa:
+- Dùng ảnh dự phòng chung assets/course-placeholder.svg.
+- Vô hiệu hóa onerror trước khi gán ảnh dự phòng.
+- Không tạo src="#" khi URL ảnh trống.
+- Thêm cache-busting v=1.1.1 cho CSS/JS.

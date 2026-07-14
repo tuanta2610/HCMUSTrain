@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="vi" data-style="classic">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Lecturer Course Hub managed by Google Sheet and Google Drive">
+  <title>Lecturer Course Hub</title>
+  <script>
+    try {
+      var savedStyle = localStorage.getItem("lecturerCourseHubStyle");
+      if (["classic", "midnight", "editorial"].indexOf(savedStyle) !== -1) {
+        document.documentElement.setAttribute("data-style", savedStyle);
+      }
+    } catch (error) {}
+  </script>
+  <link rel="stylesheet" href="css/style.css?v=1.4.0">
+</head>
+<body>
+  <noscript><div class="noscript">Website cần JavaScript để hiển thị dữ liệu môn học.</div></noscript>
+  <header class="topbar">
+    <a class="brand" href="#top" aria-label="Về đầu trang">
+      <span class="brand-mark">LC</span><span id="brandTitle">Lecturer Course Hub</span>
+    </a>
+    <div class="top-actions">
+      <div id="styleSwitcher" class="style-switcher">
+        <button id="styleMenuBtn" class="button style-menu-button" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="styleMenu">
+          <span class="style-menu-icon" aria-hidden="true">◐</span>
+          <span id="styleMenuLabel">Xanh chuyên nghiệp</span>
+          <span class="style-menu-caret" aria-hidden="true">▾</span>
+        </button>
+        <div id="styleMenu" class="style-menu" role="menu" aria-label="Chọn kiểu giao diện" hidden>
+          <div class="style-menu-heading">
+            <strong>Chọn giao diện</strong>
+            <span>Tự lưu trên trình duyệt này</span>
+          </div>
+          <button class="style-option" type="button" role="menuitemradio" aria-checked="true" data-style-option="classic">
+            <span class="style-preview style-preview-classic" aria-hidden="true"><i></i><i></i><i></i></span>
+            <span><strong>Xanh chuyên nghiệp</strong><small>Lưới 3 cột • sáng, rõ ràng</small></span>
+            <span class="style-check" aria-hidden="true">✓</span>
+          </button>
+          <button class="style-option" type="button" role="menuitemradio" aria-checked="false" data-style-option="midnight">
+            <span class="style-preview style-preview-midnight" aria-hidden="true"><i></i><i></i><i></i></span>
+            <span><strong>Tối hiện đại</strong><small>Lưới 2 cột • navy và tím</small></span>
+            <span class="style-check" aria-hidden="true">✓</span>
+          </button>
+          <button class="style-option" type="button" role="menuitemradio" aria-checked="false" data-style-option="editorial">
+            <span class="style-preview style-preview-editorial" aria-hidden="true"><i></i><i></i><i></i></span>
+            <span><strong>Học thuật tối giản</strong><small>Danh sách ngang • kem và xanh lá</small></span>
+            <span class="style-check" aria-hidden="true">✓</span>
+          </button>
+        </div>
+      </div>
+      <label class="search-box"><span aria-hidden="true">⌕</span><input id="searchInput" type="search" placeholder="Tìm môn học..." aria-label="Tìm môn học"></label>
+      <button id="refreshBtn" class="button primary" type="button"><span class="refresh-icon" aria-hidden="true">↻</span> Refresh nội dung</button>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero shell">
+      <div class="profile-card">
+        <img id="profileImage" class="profile-image" src="assets/profile.svg" alt="Ảnh hồ sơ giảng viên">
+        <div class="profile-summary">
+          <p class="eyebrow">LECTURER PROFILE</p>
+          <h1 id="profileName">Dr. Thao Vu</h1>
+          <p id="profileTitle" class="profile-title"></p>
+          <p id="profileBio" class="profile-bio"></p>
+          <div class="profile-quick-info" aria-label="Thông tin tóm tắt">
+            <span id="profileLocationQuick">Ho Chi Minh City, Vietnam</span>
+            <span id="profilePublicationCount">0 publications</span>
+          </div>
+          <div class="profile-actions">
+            <button id="openProfileBtn" class="button detail-button" type="button">Xem hồ sơ <span aria-hidden="true">→</span></button>
+            <a id="profileCvQuick" class="button secondary" href="#" target="_blank" rel="noopener">CV DOCX</a>
+          </div>
+        </div>
+      </div>
+      <aside class="status-card" aria-live="polite">
+        <div class="status-head"><span id="statusDot" class="status-dot"></span><strong id="dataSource">Dữ liệu mẫu cục bộ</strong></div>
+        <p id="lastUpdated">Chưa cập nhật</p>
+        <p id="statusMessage">Website có thể mở trực tiếp bằng file index.html.</p>
+      </aside>
+    </section>
+
+    <section class="shell course-section">
+      <div class="section-heading">
+        <div><p class="eyebrow">COURSES</p><h2>Các môn học</h2></div>
+        <p id="courseCount" class="count-badge">0 môn</p>
+      </div>
+      <div id="courseGrid" class="course-grid"></div>
+      <div id="emptyState" class="empty-state" hidden>Không tìm thấy môn học phù hợp.</div>
+    </section>
+  </main>
+
+  <footer class="footer shell"><p>HTML • CSS • JavaScript thuần | Google Drive + Google Sheet + Apps Script</p></footer>
+
+
+  <div id="profileModal" class="course-modal profile-modal" hidden aria-hidden="true">
+    <div class="course-modal-backdrop" data-close-profile-modal></div>
+    <section class="course-modal-dialog" role="dialog" aria-modal="true" aria-labelledby="profileModalName">
+      <button id="profileModalCloseBtn" class="modal-close" type="button" aria-label="Đóng hồ sơ giảng viên">×</button>
+      <header class="modal-profile-header">
+        <img id="profileModalImage" class="modal-profile-image" src="assets/profile.svg" alt="Ảnh hồ sơ giảng viên">
+        <div>
+          <p class="modal-course-code">LECTURER PROFILE</p>
+          <h2 id="profileModalName">Lecturer</h2>
+          <p id="profileModalTitle" class="modal-course-meta"></p>
+          <p id="profileModalLocation" class="modal-course-description"></p>
+          <div class="modal-header-actions">
+            <a id="profileModalCv" class="button secondary" href="#" target="_blank" rel="noopener">CV DOCX</a>
+          </div>
+        </div>
+      </header>
+      <nav id="profileModalTabs" class="modal-tabs" role="tablist" aria-label="Thông tin giảng viên"></nav>
+      <div id="profileModalContent" class="modal-content"></div>
+    </section>
+  </div>
+
+  <div id="courseModal" class="course-modal" hidden aria-hidden="true">
+    <div class="course-modal-backdrop" data-close-modal></div>
+    <section class="course-modal-dialog" role="dialog" aria-modal="true" aria-labelledby="modalCourseName">
+      <button id="modalCloseBtn" class="modal-close" type="button" aria-label="Đóng nội dung môn học">×</button>
+      <header class="modal-course-header">
+        <img id="modalCourseCover" class="modal-course-cover" src="assets/course-placeholder.svg" alt="Ảnh bìa môn học">
+        <div>
+          <p id="modalCourseCode" class="modal-course-code">COURSE</p>
+          <h2 id="modalCourseName">Môn học</h2>
+          <p id="modalCourseMeta" class="modal-course-meta"></p>
+          <p id="modalCourseShortDescription" class="modal-course-description"></p>
+          <div class="modal-header-actions">
+            <a id="modalOutlineLink" class="button secondary" href="#" target="_blank" rel="noopener">Đề cương DOCX</a>
+          </div>
+        </div>
+      </header>
+      <nav id="modalTabs" class="modal-tabs" role="tablist" aria-label="Nội dung môn học"></nav>
+      <div id="modalContent" class="modal-content"></div>
+    </section>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script src="js/config.js?v=1.4.0"></script>
+  <script src="js/local-data.js?v=1.4.0"></script>
+  <script src="js/app.js?v=1.4.0"></script>
+</body>
+</html>

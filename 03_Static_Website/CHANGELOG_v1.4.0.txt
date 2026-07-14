@@ -1,0 +1,9 @@
+LECTURER COURSE WEBSITE v1.4.0
+
+- Thêm bộ chọn 3 kiểu giao diện ngay trên thanh header.
+- Xanh chuyên nghiệp: giao diện sáng, lưới 3 cột như bản hiện tại.
+- Tối hiện đại: nền dark navy/tím, course hiển thị lưới 2 cột.
+- Học thuật tối giản: nền kem/xanh lá, course hiển thị danh sách ngang.
+- Lựa chọn được lưu vào localStorage và giữ nguyên sau khi tải lại trang.
+- Hoạt động offline và khi deploy Vercel; không cần thay Google Sheet hoặc Apps Script.
+- Hỗ trợ bàn phím: Escape đóng menu giao diện.
